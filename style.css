@@ -1,0 +1,103 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #2c3e50;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+#book-container {
+    perspective: 1500px; /* Gives the 3D depth perspective */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 70vh;
+}
+
+.book {
+    position: relative;
+    width: 350px;  /* Width of a single page */
+    height: 500px; /* Height of the book */
+    transition: transform 0.5s;
+    transform-style: preserve-3d;
+}
+
+/* Paper Sheet Wrapper */
+.paper {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    transform-style: preserve-3d;
+    transform-origin: left center;
+    transition: transform 0.6s ease-in-out;
+}
+
+/* Front & Back side of every sheet */
+.front, .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    backface-visibility: hidden;
+    background-color: white;
+    box-shadow: inset 3px 0 20px rgba(0,0,0,0.15);
+}
+
+.back {
+    transform: rotateY(180deg);
+}
+
+/* Canvas stretching to fit the page perfectly */
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Classes applied by JS when turning pages */
+.flipped {
+    transform: rotateY(-180deg);
+}
+
+/* Button UI styling */
+.btn-container {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+button {
+    padding: 12px 24px;
+    border: none;
+    background-color: #ecf0f1;
+    color: #2c3e50;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: 0.2s;
+}
+
+button:hover:not(:disabled) {
+    background-color: #fff;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
